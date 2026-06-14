@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f0f13;
+  --foreground: #f0f0f0;
+  --card: #1a1a24;
+  --card-border: #2a2a3a;
+  --accent-green: #00ff87;
+  --accent-gold: #ffd700;
+  --accent-blue: #4f8ef7;
+  --accent-purple: #a855f7;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .card {
+    @apply bg-[#1a1a24] border border-[#2a2a3a] rounded-2xl;
+  }
+  .btn-primary {
+    @apply bg-[#00ff87] text-black font-bold px-4 py-2 rounded-xl hover:bg-[#00e87a] transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-[#2a2a3a] text-white font-medium px-4 py-2 rounded-xl hover:bg-[#3a3a4a] transition-colors;
+  }
+}
+
+/* XP burst animation */
+@keyframes xpBurst {
+  0% { transform: scale(0) translateY(0); opacity: 1; }
+  50% { transform: scale(1.4) translateY(-20px); opacity: 1; }
+  100% { transform: scale(1) translateY(-40px); opacity: 0; }
+}
+
+.xp-burst {
+  animation: xpBurst 0.8s ease-out forwards;
+}
+
+/* Glow pulse for streak */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px #ff6b00; }
+  50% { box-shadow: 0 0 24px #ff6b00, 0 0 48px #ff6b0040; }
+}
+
+.streak-glow {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Progress ring */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.6s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 2px; }
